@@ -1,11 +1,11 @@
 from fastapi import FastAPI, Depends, Query
-from lifespan import lifespan
-import models
-import schemas
+from .lifespan import lifespan
+from . import models
+from . import schemas
 from typing import Annotated, Optional, List
 from sqlalchemy.ext.asyncio import AsyncSession
-from dependencies import get_db_session
-from services import add_advertisement,get_advertisement,update_advertisement,delete_advertisement, search_advertisements
+from .dependencies import get_db_session
+from .services import add_advertisement,get_advertisement,update_advertisement,delete_advertisement, search_advertisements
 
 app = FastAPI(
     title="Advertisement Service",
